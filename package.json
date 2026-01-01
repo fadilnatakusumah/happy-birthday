@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "dev": "nodemon --exec ts-node src/index.ts"
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "typeorm": "ts-node ./node_modules/typeorm/cli.js --dataSource src/config/database.ts",
+    "migration:generate": "pnpm typeorm migration:generate src/migrations/InitialSchema",
+    "migration:run": "pnpm typeorm migration:run",
+    "migration:revert": "pnpm typeorm migration:revert"
   },
   "keywords": [],
   "author": "",

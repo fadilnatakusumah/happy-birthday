@@ -1,23 +1,11 @@
-# Use an official Node.js runtime as a parent image
 FROM node:18-alpine
-
-# Set the working directory in the container
 WORKDIR /usr/src/app
 
-# Install pnpm
+# Install pnpm and dependencies
 RUN npm install -g pnpm
-
-# Copy package.json and pnpm-lock.yaml to the working directory
 COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Install any needed packages
-RUN pnpm install
-
-# Bundle app source
-COPY . .
-
-# Make port 3000 available to the world outside this container
+# Expose port and set the default command
 EXPOSE 3000
-
-# Run the app when the container launches
 CMD ["pnpm", "dev"]
