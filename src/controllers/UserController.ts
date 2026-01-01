@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { AppDataSource } from '../config/database';
 import { User } from '../entities/User';
-import { calculateNextBirthday } from '../utils/date';
+import { calculateNextBirthday9amUTC } from '../utils/date';
 
 export class UserController {
   private userRepository = AppDataSource.getRepository(User);
@@ -20,7 +20,7 @@ export class UserController {
         email,
         birthdayDate: birthday,
         timezoneId: location,
-        nextMessageScheduledAt: calculateNextBirthday(
+        nextMessageScheduledAt: calculateNextBirthday9amUTC(
           new Date(birthday),
           location
         ),
@@ -53,7 +53,7 @@ export class UserController {
       user.timezoneId = location || user.timezoneId;
 
       if (birthday || location) {
-        user.nextMessageScheduledAt = calculateNextBirthday(
+        user.nextMessageScheduledAt = calculateNextBirthday9amUTC(
           new Date(user.birthdayDate),
           user.timezoneId
         );
